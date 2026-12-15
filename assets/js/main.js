@@ -85,59 +85,10 @@ document.querySelectorAll(".lang-dropdown button").forEach(btn => {
 const savedLang = localStorage.getItem("lang") || "uz";
 setLanguage(savedLang);
 
-
-
-
-const BOT_TOKEN = "8581155556:AAFjfym0GeeIrnaoFP18FWEpkTjRhKEA__M";
-const CHAT_ID = "7839873833";
-
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("b2bForm");
-  const statusText = document.getElementById("formStatus");
-
-  if (!form) return;
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const company = document.getElementById("company")?.value || "—";
-    const name = document.getElementById("name")?.value || "—";
-    const phone = document.getElementById("phone")?.value || "—";
-    const city = document.getElementById("city")?.value || "—";
-    const message = document.getElementById("message")?.value || "—";
-
-    const text =
-`🧊 YUNA | B2B SO‘ROV
-
-🏢 Kompaniya: ${company}
-👤 Aloqa shaxsi: ${name}
-📞 Telefon: ${phone}
-📍 Hudud: ${city}
-💬 Xabar: ${message}
-`;
-
-    statusText.textContent = "Yuborilmoqda...";
-
-    try {
-      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          chat_id: CHAT_ID,
-          text: text
-        })
-      });
-
-      if (!res.ok) throw new Error("Telegram error");
-
-      statusText.textContent = "✅ So‘rov muvaffaqiyatli yuborildi!";
-      form.reset();
-
-    } catch (err) {
-      console.error(err);
-      statusText.textContent = "❌ Yuborishda xatolik yuz berdi";
-    }
-  });
+// Legacy cached B2B forms must not submit data from the browser.
+document.addEventListener("submit", (event) => {
+  if (event.target.id !== "b2bForm") return;
+  event.preventDefault();
+  const status = document.getElementById("formStatus");
+  if (status) status.textContent = "Forma orqali yuborish o‘chirilgan. Aloqa bo‘limidagi Telegram havolasidan foydalaning.";
 });
